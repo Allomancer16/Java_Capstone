@@ -20,7 +20,7 @@ public abstract class LibraryItem {
     public abstract String getInventoryStatus();
 
     public boolean matchesSearch(String text) {
-        return getTitle().contains(text);
+        return getTitle().toLowerCase().contains(text.toLowerCase());
     }
 
     public String toSearchRow() {
