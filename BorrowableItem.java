@@ -39,6 +39,18 @@ public abstract class BorrowableItem extends LibraryItem implements Borrowable {
 
     @Override
     public void reserve(Member member) {
+        if(!isOnLoan()) { //|| member.holdsItem(getId()) || this.reservationQueue.contains(member)){
+            throw new ReservationNotAllowedException(getId()+" is available");
+        }
+
+        if(member.holdsItem(getId())) {
+            throw new ReservationNotAllowedException(member.getId()+" already has "+getId());
+        }
+
+        if(this.reservationQueue.contains(member)) {
+            throw new ReservationNotAllowedException(member.getId()+" already reserved "+getId());
+        }
+        
         reservationQueue.add(member);
     }
 
