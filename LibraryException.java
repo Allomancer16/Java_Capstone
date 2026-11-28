@@ -1,4 +1,4 @@
-abstract public class LibraryException extends Exception {
+abstract public class LibraryException extends RuntimeException {
     public LibraryException(String message) {
         super(message);
     }
