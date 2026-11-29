@@ -59,6 +59,7 @@ public abstract class Member {
 
     public Loan removeLoanByItemId(String itemId) {
         Loan loan = findLoanByItemId(itemId);
+        if(loan == null) throw new ItemNotFoundException(itemId);
         this.currentLoans.remove(loan);  // does nothing if loan = null // this.currentLoans.removeIf(l -> l.getItem().getId().equals(itemId)); redundant
         return loan;
     }

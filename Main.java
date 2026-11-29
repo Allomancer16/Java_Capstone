@@ -1,4 +1,4 @@
-import java.util.List;
+import java.util.*;
 import java.util.Scanner;
 
 public class Main {
@@ -34,7 +34,7 @@ public class Main {
             case "ADD_BOOK", "ADD_MAGAZINE", "ADD_REFERENCE", "ADD_MEMBER" -> 4;
             case "BORROW", "RESERVE" -> 3;
             case "RETURN", "ADVANCE", "SEARCH", "LOANS" -> 2;
-            case "OVERDUE", "INVENTORY" -> 1;
+            case "OVERDUE", "INVENTORY", "EXIT" -> 1;
             default -> throw new IllegalArgumentException("Unknown command: " + command);
         };
 
@@ -81,6 +81,7 @@ public class Main {
             case "LOANS" -> printReport(library.getMemberLoansReport(parts[1]));
             case "OVERDUE" -> printReport(library.getOverdueReport());
             case "INVENTORY" -> printReport(library.getInventoryReport());
+            case "EXIT" -> {System.exit(0);}
         }
     }
 

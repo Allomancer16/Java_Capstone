@@ -30,7 +30,7 @@ public abstract class BorrowableItem extends LibraryItem implements Borrowable {
 
     @Override
     public void markReturned() {
-        if(!isOnLoan()) throw new ItemNotOnLoanException(getId()+" is not on loan");
+        if(!isOnLoan()) throw new ItemNotOnLoanException(getId());
 
         else{
             this.borrowerId = null;

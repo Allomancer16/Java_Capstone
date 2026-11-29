@@ -86,7 +86,7 @@ public class Library {
     public String returnItem(String itemId) {
         LibraryItem raw = getItem(itemId);  //item = getBorrowableItem(itemId);
         if(!(raw instanceof Borrowable)) {
-            throw new ItemNotOnLoanException(itemId);
+            throw new ItemNotAvailableException(itemId+" cannot be borrowed");
         }
 
         Borrowable item = (Borrowable) raw;
@@ -120,8 +120,11 @@ public class Library {
     }
 
     public int advanceDays(int days){
-        this.currentDay += days;
-        return this.currentDay;
+        if(days > 0){
+            this.currentDay += days;
+            return this.currentDay;
+        }
+        else throw new IllegalArgumentException();
     }
 
     public List<String> search(String text) {
